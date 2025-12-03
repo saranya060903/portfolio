@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramalakshmi V | Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #333;
+            --secondary-color: #4CAF50;
+            --background-light: #f4f4f4;
+            --card-background: white;
+            --text-dark: #222;
+        }
+
+        /* --- Reset & global fixes --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px; /* small padding to prevent text touching edges */
+        }
+
+        /* --- Header and Navigation --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        nav {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- General Section Styling --- */
+        section {
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            width: 100%;
+        }
+
+        /* --- About Section --- */
+        #about p {
+            text-align: center;
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Skills Section (Card Layout) --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .skill-box {
+            background-color: var(--card-background);
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-box h3 {
+            color: var(--primary-color);
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* --- Projects, Education, and Certification Card Styles --- */
+        .projects-grid, .education-list, .certifications-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .project-card {
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .project-card h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+
+        .edu-card {
+            width: 100%;
+            max-width: 800px;
+            margin: 10px 0;
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .edu-card h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+        }
+
+        .edu-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .certification-item {
+            background-color: var(--card-background);
+            padding: 15px;
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 800px;
+            margin: 10px auto;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .certification-item strong {
+            color: var(--primary-color);
+        }
+
+        /* --- Contact and Icon Styling --- */
+        #contact {
+            text-align: center;
+            padding-bottom: 40px;
+        }
+
+        .contact-links a {
+            margin: 0 15px;
+            font-size: 2em;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9em;
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+            .skill-box, .project-card, .edu-card, .certification-item {
+                width: 100%;
+                min-width: auto;
+            }
+            nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RAMALAKSHMI V</h1>
+        <p>Aspiring IT Professional | Full Stack Development</p>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                Dedicated and detail-oriented Engineering graduate skilled in C, Python, SQL, HTML, CSS, JavaScript, React, Django and MS Office. Certified in Application Development with experience in projects, internships, and presentations. Strong in problem-solving, teamwork, and communication, seeking an entry-level IT Developer role in a leading organization.
+            </p>
+        </section>
+        
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Programming Languages</h3>
+                    <ul style="text-align: left;">
+                        <li>Python</li>
+                        <li>C</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>Web Technologies</h3>
+                    <ul style="text-align: left;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>Frameworks / Libraries</h3>
+                    <ul style="text-align: left;">
+                        <li>Django</li>
+                        <li>React</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>Database & Tools</h3>
+                    <ul style="text-align: left;">
+                        <li>MySQL</li>
+                        <li>MS Office</li>
+                        <li>GitHub</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="certifications-list">
+                <div class="certification-item">
+                    <strong>Python Full Stack Development</strong>
+                    <p>Besant Technology, Chennai (2025)</p>
+                </div>
+                
+                <div class="certification-item">
+                    <strong>Programming & Application Development</strong>
+                    <p>Covered HTML, CSS, C, Python, Java, and JavaScript under the Skill India Scheme at Jeyram Educational Trust, Thanjavur.</p>
+                </div>
+                
+                <div class="certification-item">
+                    <strong>TCS ION NQT - Cognitive Assessment 2025</strong>
+                    <p>Scored 60%</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Buy Breeze Website Development</h3>
+                    <p>Developed a fully functional buy-breeze e-commerce website using HTML, CSS, and JavaScript. Implemented features such as user authentication, product listing, shopping cart, and payment gateway integration.</p>
+                    <a href="https://saranya060903.github.io/E-commerce" target="_blank">View Live</a>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>Designed a personal portfolio website showcasing projects, skills, and achievements. Utilized HTML, CSS, JavaScript, and responsive design principles to ensure cross-device compatibility.</p>
+                    <a href="https://github.com/saranya060903" target="_blank">View on Github</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Story of Bangalore Timeline Showcase</h3>
+                    <p>Developed a static timeline-based website “Explore Bangalore” using HTML and CSS. Showcased major landmarks of Bangalore with brief descriptions, arranged in a clean and interactive timeline layout. Focused on a visually appealing UI and simple navigation for user-friendly browsing.</p>
+                    <a href="https://github.com/saranya060903" target="_blank">View on Github</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="education-list">
+                <div class="edu-card">
+                    <h3>Bachelor of Engineering</h3>
+                    <p>Government College of Engineering, Thanjavur</p>
+                    <div class="edu-details">
+                        <span>2021 - 2025</span>
+                        <span style="color: green;"><b>CGPA: 8.4</b></span>
+                    </div>
+                </div>
+                
+                <div class="edu-card">
+                    <h3>12th Standard (Higher Secondary)</h3>
+                    <p>St. Joseph's Girls Hr. Sec. School, Thanjavur</p>
+                    <div class="edu-details">
+                        <span>2020 - 2021</span>
+                        <span style="color: green;"><b>Percentage: 87%</b></span>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <h3>10th Standard (SSLC)</h3>
+                    <p>St. Joseph's Girls Hr. Sec. School, Thanjavur</p>
+                    <div class="edu-details">
+                        <span>2018 - 2019</span>
+                        <span style="color: green;"><b>Percentage: 80%</b></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <div class="contact-links">
+                <a href="mailto:ramalakshmi060903@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/saranya060903" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ramalakshmi-v-18a8b92ba" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="contact-info">
+                <p>Location: Chennai, Tamil Nadu</p>
+            </div>
+        </section>
+    </div>
+
+    <foot
